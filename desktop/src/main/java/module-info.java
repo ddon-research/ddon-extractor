@@ -1,4 +1,4 @@
-module org.sehkah.ddonmapexplorer {
+module org.sehkah.ddon.tools.extractor.desktop {
     requires static lombok;
     requires java.xml;
     requires javafx.controls;
@@ -20,6 +20,7 @@ module org.sehkah.ddonmapexplorer {
     opens org.sehkah.ddon.tools.extractor.desktop.controller.main;
     opens org.sehkah.ddon.tools.extractor.desktop.model;
     opens org.sehkah.ddon.tools.extractor.desktop.model.main;
+    opens org.sehkah.ddon.tools.extractor.desktop.service;
     opens org.sehkah.ddon.tools.extractor.desktop.view;
     opens org.sehkah.ddon.tools.extractor.desktop.view.main;
 
@@ -28,6 +29,7 @@ module org.sehkah.ddonmapexplorer {
     exports org.sehkah.ddon.tools.extractor.desktop.controller.main;
     exports org.sehkah.ddon.tools.extractor.desktop.model;
     exports org.sehkah.ddon.tools.extractor.desktop.model.main;
+    exports org.sehkah.ddon.tools.extractor.desktop.service;
     exports org.sehkah.ddon.tools.extractor.desktop.view;
     exports org.sehkah.ddon.tools.extractor.desktop.view.main;
     exports org.sehkah.ddon.tools.extractor.desktop.view.map;

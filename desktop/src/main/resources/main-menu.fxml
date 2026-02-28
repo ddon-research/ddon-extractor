@@ -1,160 +1,138 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!--
-  Copyright (c) 2015, 2019, Gluon and/or its affiliates.
-  All rights reserved. Use is subject to license terms.
-
-  This file is available and licensed under the following license:
-
-  Redistribution and use in source and binary forms, with or without
-  modification, are permitted provided that the following conditions
-  are met:
-
-  - Redistributions of source code must retain the above copyright
-    notice, this list of conditions and the following disclaimer.
-  - Redistributions in binary form must reproduce the above copyright
-    notice, this list of conditions and the following disclaimer in
-    the documentation and/or other materials provided with the distribution.
-  - Neither the name of Oracle Corporation nor the names of its
-    contributors may be used to endorse or promote products derived
-    from this software without specific prior written permission.
-
-  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
--->
-
 <?import javafx.geometry.Insets?>
-<?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.input.KeyCodeCombination?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.Scene?>
 <?import javafx.scene.text.Font?>
 <?import javafx.stage.Stage?>
 <Stage xmlns:fx="http://javafx.com/fxml/1" minHeight="480.0" minWidth="640.0" title="%stageTitle"
-       xmlns="http://javafx.com/javafx/23.0.1">
+       xmlns="http://javafx.com/javafx/25">
     <scene>
         <Scene>
             <root>
-                <VBox fx:id="root" prefHeight="1080.0" prefWidth="1920.0">
-                    <children>
-                        <MenuBar fx:id="menuBar" VBox.vgrow="NEVER">
-                            <menus>
-                                <Menu mnemonicParsing="false" text="File">
-                                    <items>
-                                        <MenuItem mnemonicParsing="false" text="New"/>
-                                        <MenuItem mnemonicParsing="false" text="Open…"/>
-                                        <Menu mnemonicParsing="false" text="Open Recent"/>
-                                        <SeparatorMenuItem mnemonicParsing="false"/>
-                                        <MenuItem mnemonicParsing="false" text="Close"/>
-                                        <MenuItem mnemonicParsing="false" text="Save"/>
-                                        <MenuItem mnemonicParsing="false" text="Save As…"/>
-                                        <MenuItem mnemonicParsing="false" text="Revert"/>
-                                        <SeparatorMenuItem mnemonicParsing="false"/>
-                                        <MenuItem mnemonicParsing="false" text="Preferences…"/>
-                                        <SeparatorMenuItem mnemonicParsing="false"/>
-                                        <MenuItem mnemonicParsing="false" text="Quit"/>
-                                    </items>
-                                </Menu>
-                                <Menu mnemonicParsing="false" text="Edit">
-                                    <items>
-                                        <MenuItem mnemonicParsing="false" text="Undo"/>
-                                        <MenuItem mnemonicParsing="false" text="Redo"/>
-                                        <SeparatorMenuItem mnemonicParsing="false"/>
-                                        <MenuItem mnemonicParsing="false" text="Cut"/>
-                                        <MenuItem mnemonicParsing="false" text="Copy"/>
-                                        <MenuItem mnemonicParsing="false" text="Paste"/>
-                                        <MenuItem mnemonicParsing="false" text="Delete"/>
-                                        <SeparatorMenuItem mnemonicParsing="false"/>
-                                        <MenuItem mnemonicParsing="false" text="Select All"/>
-                                        <MenuItem mnemonicParsing="false" text="Unselect All"/>
-                                    </items>
-                                </Menu>
-                                <Menu mnemonicParsing="false" text="Help">
-                                    <items>
-                                        <MenuItem mnemonicParsing="false" text="About MyHelloApp"/>
-                                    </items>
-                                </Menu>
-                            </menus>
-                        </MenuBar>
-                        <SplitPane fx:id="contentSection" dividerPositions="0.25, 0.75" focusTraversable="true"
-                                   prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
-                            <items>
-                                <AnchorPane fx:id="leftPane">
-                                    <children>
-                                        <ScrollPane fitToHeight="true" fitToWidth="true" AnchorPane.bottomAnchor="0.0"
-                                                    AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
-                                                    AnchorPane.topAnchor="0.0">
-                                            <content>
-                                                <AnchorPane>
-                                                    <children>
-                                                        <ListView fx:id="fileList" AnchorPane.bottomAnchor="0.0"
-                                                                  AnchorPane.leftAnchor="0.0"
-                                                                  AnchorPane.rightAnchor="0.0"
-                                                                  AnchorPane.topAnchor="0.0">
-                                                            <padding>
-                                                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0"/>
-                                                            </padding>
-                                                        </ListView>
-                                                    </children>
-                                                </AnchorPane>
-                                            </content>
-                                            <padding>
-                                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0"/>
-                                            </padding>
-                                        </ScrollPane>
-                                    </children>
-                                </AnchorPane>
-                                <AnchorPane maxHeight="1080.0" maxWidth="1920.0">
-                                    <children>
-                                        <StackPane fx:id="contentPane" maxHeight="1080.0" maxWidth="1920.0"
-                                                   AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
-                                                   AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                                            <children>
-                                                <ImageView fx:id="mapImageView" pickOnBounds="true"
-                                                           preserveRatio="true">
-                                                    <viewport>
-                                                        <Rectangle2D/>
-                                                    </viewport>
-                                                </ImageView>
-                                            </children>
-                                        </StackPane>
-                                    </children>
-                                </AnchorPane>
-                                <AnchorPane fx:id="rightPane"/>
-                            </items>
-                        </SplitPane>
-                        <HBox id="HBox" fx:id="bottomSection" alignment="CENTER_LEFT" spacing="5.0" VBox.vgrow="NEVER">
+                <BorderPane fx:id="root" prefHeight="768.0" prefWidth="1280.0">
+
+                    <!-- Top: Menu bar + toolbar -->
+                    <top>
+                        <VBox>
                             <children>
-                                <Label maxHeight="1.7976931348623157E308" maxWidth="-1.0" text="Left status"
-                                       HBox.hgrow="ALWAYS">
-                                    <font>
-                                        <Font size="11.0" fx:id="x3"/>
-                                    </font>
-                                    <textFill>
-                                        <Color red="0.625" green="0.625" blue="0.625" fx:id="x4"/>
-                                    </textFill>
-                                </Label>
-                                <Pane prefHeight="-1.0" prefWidth="-1.0" HBox.hgrow="ALWAYS"/>
-                                <Label font="$x3" maxWidth="-1.0" text="Right status" textFill="$x4"
-                                       HBox.hgrow="NEVER"/>
+                                <MenuBar fx:id="menuBar">
+                                    <menus>
+                                        <Menu text="%menu.file">
+                                            <items>
+                                                <MenuItem fx:id="openFolderMenuItem" text="%menu.file.openFolder"
+                                                          onAction="#handleOpenFolder">
+                                                    <accelerator>
+                                                        <KeyCodeCombination alt="UP" code="O" control="DOWN"
+                                                                            meta="UP" shift="UP" shortcut="UP"/>
+                                                    </accelerator>
+                                                </MenuItem>
+                                                <Menu fx:id="openRecentMenu" text="%menu.file.openRecent"
+                                                      disable="true"/>
+                                                <SeparatorMenuItem/>
+                                                <MenuItem fx:id="closeMenuItem" text="%menu.file.close"
+                                                          onAction="#handleClose" disable="true"/>
+                                                <SeparatorMenuItem/>
+                                                <MenuItem text="%menu.file.quit" onAction="#handleQuit">
+                                                    <accelerator>
+                                                        <KeyCodeCombination alt="UP" code="Q" control="DOWN"
+                                                                            meta="UP" shift="UP" shortcut="UP"/>
+                                                    </accelerator>
+                                                </MenuItem>
+                                            </items>
+                                        </Menu>
+                                        <Menu text="%menu.help">
+                                            <items>
+                                                <MenuItem text="%menu.help.about" onAction="#handleAbout"/>
+                                            </items>
+                                        </Menu>
+                                    </menus>
+                                </MenuBar>
+
+                                <!-- Toolbar with quick-access actions -->
+                                <ToolBar fx:id="toolBar">
+                                    <items>
+                                        <Button fx:id="openFolderButton" text="%toolbar.openFolder"
+                                                onAction="#handleOpenFolder"/>
+                                        <Separator/>
+                                        <Label fx:id="rootFolderLabel" text="%toolbar.noFolderLoaded"/>
+                                    </items>
+                                </ToolBar>
+                            </children>
+                        </VBox>
+                    </top>
+
+                    <!-- Center: main workspace -->
+                    <center>
+                        <StackPane fx:id="workspacePane">
+                            <children>
+                                <!-- Welcome / drop-target overlay shown when no folder is loaded -->
+                                <VBox fx:id="welcomePane" alignment="CENTER" spacing="16.0"
+                                      style="-fx-border-color: #cccccc; -fx-border-style: dashed; -fx-border-width: 2; -fx-border-radius: 12; -fx-background-radius: 12;">
+                                    <padding>
+                                        <Insets bottom="48.0" left="48.0" right="48.0" top="48.0"/>
+                                    </padding>
+                                    <children>
+                                        <Label text="%welcome.title"
+                                               style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+                                        <Label text="%welcome.subtitle"
+                                               style="-fx-font-size: 14; -fx-text-fill: #666666;"/>
+                                        <Label text="%welcome.dragDropHint"
+                                               style="-fx-font-size: 13; -fx-text-fill: #999999;"/>
+                                        <Button text="%welcome.openFolderButton" onAction="#handleOpenFolder"
+                                                style="-fx-font-size: 14;"/>
+                                    </children>
+                                </VBox>
+
+                                <!-- Content area shown after a folder is loaded (future: SplitPane with tree + viewer) -->
+                                <VBox fx:id="contentPane" visible="false" managed="false">
+                                    <children>
+                                        <Label text="%content.placeholder"
+                                               style="-fx-font-size: 16; -fx-text-fill: #999999;"
+                                               VBox.vgrow="ALWAYS"/>
+                                    </children>
+                                </VBox>
                             </children>
                             <padding>
-                                <Insets bottom="3.0" left="3.0" right="3.0" top="3.0"/>
+                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
+                            </padding>
+                        </StackPane>
+                    </center>
+
+                    <!-- Bottom: status bar -->
+                    <bottom>
+                        <HBox fx:id="statusBar" alignment="CENTER_LEFT" spacing="8.0"
+                              style="-fx-border-color: #dddddd; -fx-border-width: 1 0 0 0;">
+                            <children>
+                                <Label fx:id="statusLabel" text="%status.ready" HBox.hgrow="ALWAYS"
+                                       maxWidth="1.7976931348623157E308">
+                                    <font>
+                                        <Font size="11.0"/>
+                                    </font>
+                                    <textFill>
+                                        <Color red="0.4" green="0.4" blue="0.4"/>
+                                    </textFill>
+                                </Label>
+                                <Pane HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="folderStatusLabel" text="" HBox.hgrow="NEVER">
+                                    <font>
+                                        <Font size="11.0"/>
+                                    </font>
+                                    <textFill>
+                                        <Color red="0.4" green="0.4" blue="0.4"/>
+                                    </textFill>
+                                </Label>
+                            </children>
+                            <padding>
+                                <Insets bottom="4.0" left="8.0" right="8.0" top="4.0"/>
                             </padding>
                         </HBox>
-                    </children>
-                </VBox>
+                    </bottom>
+
+                </BorderPane>
             </root>
         </Scene>
     </scene>

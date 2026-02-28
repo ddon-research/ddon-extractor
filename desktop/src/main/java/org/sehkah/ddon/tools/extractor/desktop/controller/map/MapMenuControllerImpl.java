@@ -3,20 +3,18 @@ package org.sehkah.ddon.tools.extractor.desktop.controller.map;
 import javafx.stage.Stage;
 import lombok.extern.slf4j.Slf4j;
 import org.sehkah.ddon.tools.extractor.desktop.controller.MenuController;
-import org.sehkah.ddon.tools.extractor.desktop.model.main.MainMenuModel;
-import org.sehkah.ddon.tools.extractor.desktop.model.main.MainMenuModelImpl;
+import org.sehkah.ddon.tools.extractor.desktop.model.ApplicationModel;
 import org.sehkah.ddon.tools.extractor.desktop.view.MenuView;
-import org.sehkah.ddon.tools.extractor.desktop.view.main.MainMenuViewImpl;
+import org.sehkah.ddon.tools.extractor.desktop.view.map.MapMenuViewImpl;
 
 @Slf4j
 public class MapMenuControllerImpl implements MenuController {
-    private final MainMenuModel model;
+    private final ApplicationModel model;
     private final MenuView view;
 
     public MapMenuControllerImpl() {
-        model = new MainMenuModelImpl();
-        view = new MainMenuViewImpl(this);
-        model.addView(view);
+        model = new ApplicationModel();
+        view = new MapMenuViewImpl(this);
     }
 
     @Override
@@ -26,11 +24,11 @@ public class MapMenuControllerImpl implements MenuController {
 
     @Override
     public void handleCloseRequest() {
-        model.close();
+        model.shutdown();
     }
 
     @Override
     public void handleCancelRequest() {
-//        model.cancel();
+        // Reserved for future use
     }
 }
