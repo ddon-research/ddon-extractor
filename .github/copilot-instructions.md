@@ -81,6 +81,18 @@ Detailed documentation in `docs/architecture/`:
 
 Rendered site: https://ddon-research.github.io/ddon-extractor/
 
+## Testing Guidelines
+
+- **Focus on critical business logic** — test services, validation, and domain models. Do not test Lombok-generated code, trivial exception classes, or framework boilerplate.
+- **Think in equivalence classes** — identify distinct input partitions and write one test per class. Do not duplicate tests that exercise the same code path with slightly different data.
+- **Keep tests readable and maintainable** — aim for a small, focused set of tests over high coverage numbers. Every test should justify its existence by covering a distinct behavior.
+- **Test naming**: `void descriptiveBehavior()` — describe *what* the method does, not *how* (e.g., `resolvesValidRootFolder`, not `testResolveWithValidInput`).
+- **Structure**: use `@Nested` classes to group tests by method or concern within a test class.
+- **Arrange-Act-Assert**: use blank lines to visually separate the three phases.
+- **Use `@TempDir`** for filesystem tests — no manual cleanup needed.
+- **JavaFX tests**: initialize the toolkit once via `Platform.startup()` in `@BeforeAll`; guard against `IllegalStateException` for already-initialized JVMs.
+- **No UI tests** — do not test FXML controllers or views. Test the services and models they delegate to.
+
 ## Key Conventions
 
 - JPMS: `modularity.inferModulePath = true` — all modules participate
