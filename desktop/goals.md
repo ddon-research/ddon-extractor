@@ -15,22 +15,73 @@
 
 # Features / DONE
 
-*
+* Feature 1: Root folder — open & recognize DDON client root folder
+* Feature 2: File tree — visualize folders and files with async loading, toast notifications
+* Feature 3: Search — async glob-style file search with pre-built index, cancellation, match count
 
 # Features / TODO
 
 ## File interactions
 
 ### Feature 1: Root folder
-* [ ] Ability to open & recognize the DDON client root folder
-  * [ ] Via task menu bar: File -> Open
-  * [ ] Via drag-and-drop of a folder with a path like "D:\DDON_03040008\nativePC"
-  * [ ] Validation that it is the "correct" root folder by checking the presence of the "nativePC" directory
+* [x] Ability to open & recognize the DDON client root folder
+  * [x] Via task menu bar: File -> Open Folder (Ctrl+O)
+  * [x] Via drag-and-drop of a folder with a path like "D:\DDON_03040008\nativePC"
+  * [x] Validation that it is the "correct" root folder by checking the presence of the "nativePC" directory
+  * [x] Validation that the "nativePC" directory contains a "rom" subdirectory
+  * [x] Accepts both root folder and nativePC folder directly (auto-resolves)
+  * [x] Welcome pane with drag-and-drop hint shown when no folder is loaded
+  * [x] Status bar shows current folder path
+  * [x] Toolbar shows current folder path
+  * [x] File -> Close Folder resets to welcome pane
+  * [x] Error dialog shown for invalid folders
 
 ### Feature 2: File tree
-* [ ] Visualizing the folders and files as a tree view
-  * [ ] Files that can not be deserialized are greyed out but visible
+* [x] Visualizing the folders and files as a tree view
+  * [x] Files that can not be deserialized are greyed out but visible
+  * [x] Tree is loaded asynchronously with loading indicator
+  * [x] Toast notification on successful load or scan failure
+  * [x] Directories sorted before files, both alphabetically
+  * [x] Root and first-level directories expanded by default
+  * [x] Close Folder resets tree to empty state
 
 ### Feature 3: Search
-* [ ] Search bar to search for specific files or folders
-  * [ ] after typing in 3 characters fuzzy match
+* [x] Search bar to search for specific files or folders
+  * [x] After typing in 3 significant characters (excluding wildcards), fuzzy glob match
+  * [x] Glob-style wildcards (`*`) as placeholders for any character sequence
+  * [x] Case-insensitive matching
+  * [x] Validation error shown when query has fewer than 3 significant characters
+  * [x] Match count displayed (e.g. "42 / 1200 files")
+  * [x] "No matches found" feedback when filter yields empty results
+  * [x] Search runs asynchronously via JavaFX Task — does not block the GUI
+  * [x] Pre-built sorted file name index for fast search on large trees (100k+ files)
+  * [x] Previous search task cancelled automatically on new input
+  * [x] Filtered tree auto-expands all directories to reveal matched files
+  * [x] Clearing the search field restores the full unfiltered tree
+  * [x] Search state resets when closing or opening a new folder
+  * [x] Progress bar shows file counter (processed / total) during tree scan
+
+### Feature 4: ARC archive on-the-fly unpacking (future)
+* [ ] Detect `.arc` files in the tree as packed archives
+* [ ] Offer the user an option to asynchronously unpack archive files on the fly
+* [ ] Show per-node loading indicators while unpacking is in progress
+* [ ] Expand the tree with extracted contents once unpacking completes
+* [ ] Distinguish between already-extracted directories and packed `.arc` files in the tree UI
+
+## Component-based modules (future)
+
+### Resource Viewer module
+A self-contained functional component for viewing deserialized DDON resources.
+Split into sub-components:
+* [ ] **resource-viewer/file-meta-panel** — displays file metadata (path, size, extension, file header version)
+* [ ] **resource-viewer/resource-meta-panel** — displays resource metadata (season, type, deserialized fields)
+* [ ] **resource-viewer/json-viewer** — read-only JSON tree view of deserialized resource data
+* [ ] **resource-viewer/json-editor** — editable JSON view with validation (for editing feature)
+* [ ] **resource-viewer/hex-viewer** — raw hex view of the original binary data
+* [ ] **resource-viewer/diff-dialog** — side-by-side comparison of original vs edited resource
+
+### Map Viewer module
+A self-contained functional component for viewing DDON map data via DDS textures.
+* [ ] **map-viewer/tile-renderer** — assembles map tiles from .arc/.tex files into a composited image
+* [ ] **map-viewer/floor-selector** — floor/level toggle for multi-floor maps
+* [ ] **map-viewer/overlay-panel** — point-of-interest overlays from rFieldMapData
