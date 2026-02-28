@@ -4,6 +4,8 @@ pluginManagement {
         id 'io.freefair.lombok' version '9.2.0'
         id 'com.github.ben-manes.versions' version '0.53.0'
         id 'me.champeau.jmh' version '0.7.3'
+        id 'org.openjfx.javafxplugin' version '0.1.0'
+        id 'com.github.spotbugs' version '6.4.8'
     }
 }
 
@@ -70,6 +72,21 @@ dependencyResolutionManagement {
             // https://mvnrepository.com/artifact/info.picocli/picocli
             library('picocli', 'info.picocli', 'picocli').versionRef('infoPicocli')
         }
+        desktop {
+            version('commonsIo', '2.21.0')
+            version('commonsCodec', '1.21.0')
+            version('comFasterxmlJackson', '2.21.0')
+            version('ioGithubItitus', '4.0.0')
+
+            // https://mvnrepository.com/artifact/commons-io/commons-io
+            library('commons-io', 'commons-io', 'commons-io').versionRef('commonsIo')
+            // https://mvnrepository.com/artifact/commons-codec/commons-codec
+            library('commons-codec', 'commons-codec', 'commons-codec').versionRef('commonsCodec')
+            // https://mvnrepository.com/artifact/com.fasterxml.jackson.dataformat/jackson-dataformat-yaml
+            library('jackson-dataformat-yaml', 'com.fasterxml.jackson.dataformat', 'jackson-dataformat-yaml').versionRef('comFasterxmlJackson')
+            // https://mvnrepository.com/artifact/io.github.ititus/ddsiio
+            library('ddsiio', 'io.github.ititus', 'ddsiio').versionRef('ioGithubItitus')
+        }
     }
 }
 
@@ -92,16 +109,34 @@ String[] publishableModules = [
 
 String[] modules = [
         'cli',
-        'lib-test'
+        'lib-test',
+        'desktop'
 ]
 
 include (modules+publishableModules)
 
 gradle.lifecycle.afterProject {
     if (it.name != rootProject.name) {
+
         apply plugin: 'com.github.ben-manes.versions'
         apply plugin: 'jacoco'
         apply plugin: 'io.freefair.lombok'
+        apply plugin: 'com.github.spotbugs'
+
+        spotbugs {
+            ignoreFailures = true
+            showStackTraces = true
+            showProgress = true
+            effort = "MAX"
+            reportLevel = "HIGH"
+            maxHeapSize = "2g"
+        }
+
+        afterEvaluate {
+            tasks.matching { it.name.startsWith('spotbugs') }.configureEach {
+                mustRunAfter tasks.named('test')
+            }
+        }
 
         lombok {
             version = '1.18.42'
