@@ -23,30 +23,30 @@
                                     <menus>
                                         <Menu text="%menu.file">
                                             <items>
-                                                <MenuItem fx:id="openFolderMenuItem" text="%menu.file.openFolder"
-                                                          onAction="#handleOpenFolder">
+                                                <MenuItem fx:id="openFolderMenuItem" onAction="#handleOpenFolder"
+                                                          text="%menu.file.openFolder">
                                                     <accelerator>
-                                                        <KeyCodeCombination alt="UP" code="O" control="DOWN"
-                                                                            meta="UP" shift="UP" shortcut="UP"/>
+                                                        <KeyCodeCombination alt="UP" code="O" control="DOWN" meta="UP"
+                                                                            shift="UP" shortcut="UP"/>
                                                     </accelerator>
                                                 </MenuItem>
-                                                <Menu fx:id="openRecentMenu" text="%menu.file.openRecent"
-                                                      disable="true"/>
+                                                <Menu fx:id="openRecentMenu" disable="true"
+                                                      text="%menu.file.openRecent"/>
                                                 <SeparatorMenuItem/>
-                                                <MenuItem fx:id="closeMenuItem" text="%menu.file.close"
-                                                          onAction="#handleClose" disable="true"/>
+                                                <MenuItem fx:id="closeMenuItem" disable="true" onAction="#handleClose"
+                                                          text="%menu.file.close"/>
                                                 <SeparatorMenuItem/>
-                                                <MenuItem text="%menu.file.quit" onAction="#handleQuit">
+                                                <MenuItem onAction="#handleQuit" text="%menu.file.quit">
                                                     <accelerator>
-                                                        <KeyCodeCombination alt="UP" code="Q" control="DOWN"
-                                                                            meta="UP" shift="UP" shortcut="UP"/>
+                                                        <KeyCodeCombination alt="UP" code="Q" control="DOWN" meta="UP"
+                                                                            shift="UP" shortcut="UP"/>
                                                     </accelerator>
                                                 </MenuItem>
                                             </items>
                                         </Menu>
                                         <Menu text="%menu.help">
                                             <items>
-                                                <MenuItem text="%menu.help.about" onAction="#handleAbout"/>
+                                                <MenuItem onAction="#handleAbout" text="%menu.help.about"/>
                                             </items>
                                         </Menu>
                                     </menus>
@@ -55,8 +55,8 @@
                                 <!-- Toolbar with quick-access actions -->
                                 <ToolBar fx:id="toolBar">
                                     <items>
-                                        <Button fx:id="openFolderButton" text="%toolbar.openFolder"
-                                                onAction="#handleOpenFolder"/>
+                                        <Button fx:id="openFolderButton" onAction="#handleOpenFolder"
+                                                text="%toolbar.openFolder"/>
                                         <Separator/>
                                         <Label fx:id="rootFolderLabel" text="%toolbar.noFolderLoaded"/>
                                     </items>
@@ -67,39 +67,64 @@
 
                     <!-- Center: main workspace -->
                     <center>
-                        <StackPane fx:id="workspacePane">
+                        <VBox>
                             <children>
-                                <!-- Welcome / drop-target overlay shown when no folder is loaded -->
-                                <VBox fx:id="welcomePane" alignment="CENTER" spacing="16.0"
-                                      style="-fx-border-color: #cccccc; -fx-border-style: dashed; -fx-border-width: 2; -fx-border-radius: 12; -fx-background-radius: 12;">
-                                    <padding>
-                                        <Insets bottom="48.0" left="48.0" right="48.0" top="48.0"/>
-                                    </padding>
-                                    <children>
-                                        <Label text="%welcome.title"
-                                               style="-fx-font-size: 24; -fx-font-weight: bold;"/>
-                                        <Label text="%welcome.subtitle"
-                                               style="-fx-font-size: 14; -fx-text-fill: #666666;"/>
-                                        <Label text="%welcome.dragDropHint"
-                                               style="-fx-font-size: 13; -fx-text-fill: #999999;"/>
-                                        <Button text="%welcome.openFolderButton" onAction="#handleOpenFolder"
-                                                style="-fx-font-size: 14;"/>
-                                    </children>
-                                </VBox>
+                                <!-- Progress bar: full-width, above content, visible during tree scan -->
+                                <ProgressBar fx:id="treeLoadingBar" progress="0.0"
+                                             maxWidth="1.7976931348623157E308"
+                                             minHeight="16.0" prefHeight="16.0" maxHeight="16.0"
+                                             opacity="0.0"
+                                             style="-fx-accent: #1976d2;"/>
 
-                                <!-- Content area shown after a folder is loaded (future: SplitPane with tree + viewer) -->
-                                <VBox fx:id="contentPane" visible="false" managed="false">
+                                <!-- StackPane for toast overlay support -->
+                                <StackPane fx:id="workspacePane" VBox.vgrow="ALWAYS">
                                     <children>
-                                        <Label text="%content.placeholder"
-                                               style="-fx-font-size: 16; -fx-text-fill: #999999;"
-                                               VBox.vgrow="ALWAYS"/>
+                                        <!-- Welcome / drop-target overlay shown when no folder is loaded -->
+                                        <VBox fx:id="welcomePane" alignment="CENTER" spacing="16.0"
+                                              style="-fx-border-color: #cccccc; -fx-border-style: dashed; -fx-border-width: 2; -fx-border-radius: 12; -fx-background-radius: 12;">
+                                            <padding>
+                                                <Insets bottom="48.0" left="48.0" right="48.0" top="48.0"/>
+                                            </padding>
+                                            <children>
+                                                <Label style="-fx-font-size: 24; -fx-font-weight: bold;"
+                                                       text="%welcome.title"/>
+                                                <Label style="-fx-font-size: 14; -fx-text-fill: #666666;"
+                                                       text="%welcome.subtitle"/>
+                                                <Label style="-fx-font-size: 13; -fx-text-fill: #999999;"
+                                                       text="%welcome.dragDropHint"/>
+                                                <Button onAction="#handleOpenFolder" style="-fx-font-size: 14;"
+                                                        text="%welcome.openFolderButton"/>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Content area shown after a folder is loaded -->
+                                        <SplitPane fx:id="contentPane" dividerPositions="0.3" managed="false"
+                                                   visible="false">
+                                            <!-- Left: file tree -->
+                                            <VBox fx:id="fileTreePanel" minWidth="200" prefWidth="300">
+                                                <children>
+                                                    <TreeView fx:id="fileTreeView" VBox.vgrow="ALWAYS"/>
+                                                </children>
+                                            </VBox>
+                                            <!-- Right: detail/viewer placeholder -->
+                                            <StackPane fx:id="detailPane" minWidth="300">
+                                                <children>
+                                                    <VBox alignment="CENTER" spacing="8.0">
+                                                        <children>
+                                                            <Label style="-fx-font-size: 14; -fx-text-fill: #999999;"
+                                                                   text="%detail.placeholder"/>
+                                                        </children>
+                                                    </VBox>
+                                                </children>
+                                            </StackPane>
+                                        </SplitPane>
                                     </children>
-                                </VBox>
+                                    <padding>
+                                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                                    </padding>
+                                </StackPane>
                             </children>
-                            <padding>
-                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
-                            </padding>
-                        </StackPane>
+                        </VBox>
                     </center>
 
                     <!-- Bottom: status bar -->
@@ -107,8 +132,8 @@
                         <HBox fx:id="statusBar" alignment="CENTER_LEFT" spacing="8.0"
                               style="-fx-border-color: #dddddd; -fx-border-width: 1 0 0 0;">
                             <children>
-                                <Label fx:id="statusLabel" text="%status.ready" HBox.hgrow="ALWAYS"
-                                       maxWidth="1.7976931348623157E308">
+                                <Label fx:id="statusLabel" maxWidth="1.7976931348623157E308" text="%status.ready"
+                                       HBox.hgrow="ALWAYS">
                                     <font>
                                         <Font size="11.0"/>
                                     </font>

@@ -23,6 +23,7 @@ module org.sehkah.ddon.tools.extractor.desktop {
     opens org.sehkah.ddon.tools.extractor.desktop.service;
     opens org.sehkah.ddon.tools.extractor.desktop.view;
     opens org.sehkah.ddon.tools.extractor.desktop.view.main;
+    opens org.sehkah.ddon.tools.extractor.desktop.view.component;
 
     exports org.sehkah.ddon.tools.extractor.desktop;
     exports org.sehkah.ddon.tools.extractor.desktop.controller;
@@ -32,6 +33,7 @@ module org.sehkah.ddon.tools.extractor.desktop {
     exports org.sehkah.ddon.tools.extractor.desktop.service;
     exports org.sehkah.ddon.tools.extractor.desktop.view;
     exports org.sehkah.ddon.tools.extractor.desktop.view.main;
+    exports org.sehkah.ddon.tools.extractor.desktop.view.component;
     exports org.sehkah.ddon.tools.extractor.desktop.view.map;
     opens org.sehkah.ddon.tools.extractor.desktop.view.map;
 }

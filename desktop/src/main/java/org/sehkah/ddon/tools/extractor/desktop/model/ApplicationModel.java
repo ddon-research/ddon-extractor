@@ -1,7 +1,9 @@
 package org.sehkah.ddon.tools.extractor.desktop.model;
 
 import javafx.beans.property.*;
+import javafx.concurrent.Task;
 import lombok.extern.slf4j.Slf4j;
+import org.sehkah.ddon.tools.extractor.desktop.service.FileTreeService.FileTreeEntry;
 
 import java.nio.file.Path;
 import java.util.concurrent.ExecutorService;
@@ -12,12 +14,15 @@ import java.util.concurrent.TimeUnit;
  * Central application state model using JavaFX observable properties.
  * <p>
  * All UI-bound state is expressed as JavaFX properties so controllers and views
- * can bind to them directly. This replaces the previous observer-list pattern
- * with idiomatic JavaFX property binding.
+ * can bind to them directly. Background work is executed via {@link #executeTask(Task)},
+ * which runs JavaFX {@link Task} instances on a daemon worker thread. Task properties
+ * ({@code progress}, {@code message}, {@code state}) are automatically observable on
+ * the FX thread and can be bound to UI controls.
  */
 @Slf4j
 public class ApplicationModel {
     private final ObjectProperty<Path> clientRootFolder = new SimpleObjectProperty<>();
+    private final ObjectProperty<FileTreeEntry> fileTreeRoot = new SimpleObjectProperty<>();
     private final StringProperty statusMessage = new SimpleStringProperty("Ready");
     private final ExecutorService executorService;
 
@@ -43,6 +48,20 @@ public class ApplicationModel {
         return clientRootFolder;
     }
 
+    // --- fileTreeRoot ---
+
+    public FileTreeEntry getFileTreeRoot() {
+        return fileTreeRoot.get();
+    }
+
+    public void setFileTreeRoot(FileTreeEntry root) {
+        fileTreeRoot.set(root);
+    }
+
+    public ReadOnlyObjectProperty<FileTreeEntry> fileTreeRootProperty() {
+        return fileTreeRoot;
+    }
+
     // --- statusMessage ---
 
     public String getStatusMessage() {
@@ -55,6 +74,22 @@ public class ApplicationModel {
 
     public StringProperty statusMessageProperty() {
         return statusMessage;
+    }
+
+    // --- task execution ---
+
+    /**
+     * Submits a JavaFX {@link Task} to the background worker thread.
+     * <p>
+     * The task's observable properties ({@code progressProperty()}, {@code messageProperty()},
+     * {@code stateProperty()}, {@code valueProperty()}) are automatically updated on the
+     * FX application thread and can be bound to UI controls.
+     *
+     * @param task the task to execute
+     */
+    public void executeTask(Task<?> task) {
+        log.debug("Submitting task: {}", task.getClass().getSimpleName());
+        executorService.submit(task);
     }
 
     // --- lifecycle ---
