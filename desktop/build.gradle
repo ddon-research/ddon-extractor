@@ -1,0 +1,73 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.beryx.jlink'
+
+    id 'org.openjfx.javafxplugin'
+}
+
+dependencies {
+    implementation project(path: ':lib-api')
+    implementation project(path: ':lib-common')
+    implementation project(path: ':lib-season1')
+    implementation project(path: ':lib-season2')
+    implementation project(path: ':lib-season3')
+
+    implementation desktop.jackson.dataformat.yaml
+    implementation desktop.ddsiio
+}
+
+tasks.distTar.enabled = false
+
+
+javafx {
+    version = '25.0.2'
+    modules = ['javafx.controls', 'javafx.fxml']
+}
+
+application {
+    applicationDefaultJvmArgs = ['-Dfile.encoding=UTF-8', '--enable-native-access=javafx.graphics']
+    mainModule = 'org.sehkah.ddon.tools.extractor.desktop'
+    mainClass = 'org.sehkah.ddon.tools.extractor.desktop.Application'
+}
+
+tasks.withType(JavaExec).configureEach {
+    jvmArgs = ['-Dfile.encoding=UTF-8', '--enable-native-access=javafx.graphics']
+}
+
+tasks.withType(Jar).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes 'Main-Class': application.mainClass
+    }
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+}
+
+jlink {
+    options = ['--strip-debug', '--compress', 'zip-6', '--no-header-files', '--no-man-pages', '--ignore-signing-information']
+    launcher {
+        name = rootProject.name
+        jvmArgs = ['-Dfile.encoding=UTF-8']
+    }
+    jpackage {
+        jvmArgs = ['-Dfile.encoding=UTF-8']
+        skipInstaller = true
+        imageOptions += ['--win-console']
+        installerOptions += [
+                '--vendor', 'Sehkah',
+                '--app-version', version
+        ]
+        if (org.gradle.internal.os.OperatingSystem.current().windows) {
+            installerOptions += [
+                    '--win-per-user-install', '--win-dir-chooser', '--win-menu'
+            ]
+        }
+    }
+    forceMerge('jackson')
+    mergedModule {
+        additive = true
+        uses 'com.fasterxml.jackson.databind.Module'
+    }
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="warn" name="ddon-extractor-desktop-logger">
+    <Appenders>
+        <Console name="DesktopLogConsole">
+            <PatternLayout charset="UTF-8">
+                <Pattern>[%date{ABSOLUTE}] [%level{length=1}] [%20.20logger{1}] - %message%n</Pattern>
+            </PatternLayout>
+        </Console>
+        <RandomAccessFile name="DesktopLogFile"
+                          fileName="ddon-extractor-desktop-${date:yyyy_MM_dd_HH_mm_ss}.log">
+            <PatternLayout charset="UTF-8">
+                <Pattern>[%date{ISO8601}] [%20.20threadName] [%5.5level] [%20.20logger{1}] - %message%n</Pattern>
+            </PatternLayout>
+        </RandomAccessFile>
+        <Async name="DesktopLogAsync">
+            <AppenderRef ref="DesktopLogFile"/>
+        </Async>
+    </Appenders>
+    <Loggers>
+        <Root level="debug">
+            <AppenderRef ref="DesktopLogConsole"/>
+            <AppenderRef ref="DesktopLogAsync"/>
+        </Root>
+    </Loggers>
+</Configuration>

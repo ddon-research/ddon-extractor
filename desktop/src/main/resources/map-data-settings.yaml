@@ -1,0 +1,18 @@
+field000:
+  guiMapArcFile: nativePC/rom/ui/02_map/map/field000/field000_m00.arc
+field002:
+  guiMapArcFile: nativePC/rom/ui/02_map/map/field002/field002_m01.arc
+lb010:
+  guiMapArcFile: nativePC/rom/ui/02_map/map/lb010/lb010_m00.arc
+pd000:
+  guiMapArcFile: nativePC/rom/ui/02_map/map/pd000/pd000_m00.arc
+rm004_m00:
+  guiMapArcFile: nativePC/rom/ui/02_map/map/rm004/rm004_m00.arc
+rm004_m01:
+  guiMapArcFile: nativePC/rom/ui/02_map/map/rm004/rm004_m01.arc
+rm004_m02:
+  guiMapArcFile: nativePC/rom/ui/02_map/map/rm004/rm004_m02.arc
+rm105_m00:
+  guiMapArcFile: nativePC/rom/ui/02_map/map/rm105/rm105_m00.arc
+sfd002_m05:
+  guiMapArcFile: nativePC/rom/ui/02_map/map/sfd002/sfd002_m05.arc
