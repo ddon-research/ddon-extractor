@@ -114,8 +114,7 @@ public final class FileTreeLoader {
                     onScanCompleted.run();
                 }
 
-                model.setStatusMessage(resources.getString("status.folderOpened")
-                        .replace("{0}", clientRootFolder.toString()));
+                model.setStatusMessage(resources.getString("status.ready"));
                 ToastNotification.show(toastContainer,
                         resources.getString("toast.treeLoaded"),
                         ToastNotification.Level.SUCCESS);

@@ -14,6 +14,8 @@ module org.sehkah.ddon.tools.extractor.desktop {
     requires com.fasterxml.jackson.databind;
     requires org.slf4j;
     requires org.apache.logging.log4j;
+    requires org.kordamp.ikonli.javafx;
+    requires org.kordamp.ikonli.materialdesign2;
 
     opens org.sehkah.ddon.tools.extractor.desktop;
     opens org.sehkah.ddon.tools.extractor.desktop.controller;
@@ -24,6 +26,7 @@ module org.sehkah.ddon.tools.extractor.desktop {
     opens org.sehkah.ddon.tools.extractor.desktop.view;
     opens org.sehkah.ddon.tools.extractor.desktop.view.main;
     opens org.sehkah.ddon.tools.extractor.desktop.view.component;
+    opens org.sehkah.ddon.tools.extractor.desktop.view.detail;
 
     exports org.sehkah.ddon.tools.extractor.desktop;
     exports org.sehkah.ddon.tools.extractor.desktop.controller;
@@ -34,6 +37,7 @@ module org.sehkah.ddon.tools.extractor.desktop {
     exports org.sehkah.ddon.tools.extractor.desktop.view;
     exports org.sehkah.ddon.tools.extractor.desktop.view.main;
     exports org.sehkah.ddon.tools.extractor.desktop.view.component;
+    exports org.sehkah.ddon.tools.extractor.desktop.view.detail;
     exports org.sehkah.ddon.tools.extractor.desktop.view.map;
     opens org.sehkah.ddon.tools.extractor.desktop.view.map;
 }

@@ -125,17 +125,8 @@
                                                     <TreeView fx:id="fileTreeView" VBox.vgrow="ALWAYS"/>
                                                 </children>
                                             </VBox>
-                                            <!-- Right: detail/viewer placeholder -->
-                                            <StackPane fx:id="detailPane" minWidth="300">
-                                                <children>
-                                                    <VBox alignment="CENTER" spacing="8.0">
-                                                        <children>
-                                                            <Label style="-fx-font-size: 14; -fx-text-fill: #999999;"
-                                                                   text="%detail.placeholder"/>
-                                                        </children>
-                                                    </VBox>
-                                                </children>
-                                            </StackPane>
+                                            <!-- Right: detail pane (populated programmatically by DetailPaneHandler) -->
+                                            <StackPane fx:id="detailPane" minWidth="300"/>
                                         </SplitPane>
                                     </children>
                                     <padding>
@@ -153,15 +144,6 @@
                             <children>
                                 <Label fx:id="statusLabel" maxWidth="1.7976931348623157E308" text="%status.ready"
                                        HBox.hgrow="ALWAYS">
-                                    <font>
-                                        <Font size="11.0"/>
-                                    </font>
-                                    <textFill>
-                                        <Color red="0.4" green="0.4" blue="0.4"/>
-                                    </textFill>
-                                </Label>
-                                <Pane HBox.hgrow="ALWAYS"/>
-                                <Label fx:id="folderStatusLabel" text="" HBox.hgrow="NEVER">
                                     <font>
                                         <Font size="11.0"/>
                                     </font>

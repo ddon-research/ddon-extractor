@@ -18,6 +18,7 @@
 * Feature 1: Root folder — open & recognize DDON client root folder
 * Feature 2: File tree — visualize folders and files with async loading, toast notifications
 * Feature 3: Search — async glob-style file search with pre-built index, cancellation, match count
+* Feature 4: File meta — collapsible metadata panel with async SHA-256/header, copy/open actions
 
 # Features / TODO
 
@@ -61,12 +62,43 @@
   * [x] Search state resets when closing or opening a new folder
   * [x] Progress bar shows file counter (processed / total) during tree scan
 
-### Feature 4: ARC archive on-the-fly unpacking (future)
+### Feature 4: Show meta information for selected file
+
+* [x] Use deserialization features to show simple meta information about a file
+  * [x] Show file name and file path
+  * [x] Provide clickable interactive buttons to copy file path and open parent folder in explorer
+  * [x] Show file size in human-readable format (e.g. "14.2 KB (14,560 bytes)")
+  * [x] Show file extension
+  * [x] Show MT Framework resource class name for recognized extensions (e.g. `rTexture`)
+  * [x] Show JamCRC of the resource class name (hex, e.g. `0x73850D05`)
+  * [x] Parse and show file header magic string and version number (async)
+  * [x] Compute and show SHA-256 digest (async, with "Computing…" placeholder)
+  * [x] Provide clickable interactive button to copy SHA-256 value
+  * [x] Collapsible accordion panel — expanded by default, hideable by user
+  * [x] Quick metadata displayed instantly; expensive fields computed on background thread
+  * [x] Previous meta task cancelled on rapid file selection changes
+  * [x] Detail pane cleared when folder is closed or directory is selected
+  * [x] Future action buttons (Deserialize, Export JSON, Export Binary) present but disabled for layout stability
+
+### Feature 5: ARC archive on-the-fly unpacking (future)
 * [ ] Detect `.arc` files in the tree as packed archives
 * [ ] Offer the user an option to asynchronously unpack archive files on the fly
 * [ ] Show per-node loading indicators while unpacking is in progress
 * [ ] Expand the tree with extracted contents once unpacking completes
 * [ ] Distinguish between already-extracted directories and packed `.arc` files in the tree UI
+
+### Feature 6: Deserialize and view resource content (future)
+* [ ] Double-click a file or click "Deserialize" button to deserialize the binary resource
+* [ ] Show deserialized JSON in a read-only tree/text view below the meta panel
+* [ ] Show deserialization errors as toast notifications
+* [ ] Support all seasons (auto-detect via file header / known resource mappings)
+* [ ] Display resource-level metadata (season, entity type, field count)
+
+### Feature 7: Export and save (future)
+* [ ] Export deserialized data as JSON file
+* [ ] Export as binary resource file
+* [ ] Save changes back to the original file (with backup)
+* [ ] Validation of edited JSON before saving
 
 ## Component-based modules (future)
 

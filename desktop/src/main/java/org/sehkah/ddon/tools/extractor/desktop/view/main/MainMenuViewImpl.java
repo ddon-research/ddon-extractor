@@ -56,8 +56,6 @@ public class MainMenuViewImpl implements MenuView {
     @FXML
     private Label statusLabel;
     @FXML
-    private Label folderStatusLabel;
-    @FXML
     private MenuItem closeMenuItem;
     @FXML
     private Menu openRecentMenu;
@@ -77,6 +75,7 @@ public class MainMenuViewImpl implements MenuView {
     private FolderOpenHandler folderOpenHandler;
     private FileTreeLoader fileTreeLoader;
     private FileTreeSearchHandler searchHandler;
+    private DetailPaneHandler detailPaneHandler;
 
     public MainMenuViewImpl() {
         this.model = new ApplicationModel();
@@ -121,6 +120,9 @@ public class MainMenuViewImpl implements MenuView {
                 searchMatchLabel, searchValidationLabel,
                 fileTreeLoader, resources);
         searchHandler.initialize();
+
+        detailPaneHandler = new DetailPaneHandler(model, fileTreeView, detailPane, workspacePane, resources);
+        detailPaneHandler.initialize();
     }
 
     private void setupFileTree() {
@@ -144,7 +146,6 @@ public class MainMenuViewImpl implements MenuView {
             rootFolderLabel.setText(hasFolder
                     ? newPath.toString()
                     : resources.getString("toolbar.noFolderLoaded"));
-            folderStatusLabel.setText(hasFolder ? newPath.toString() : "");
             closeMenuItem.setDisable(!hasFolder);
 
             if (hasFolder) {
@@ -169,6 +170,7 @@ public class MainMenuViewImpl implements MenuView {
     private void handleClose() {
         fileTreeLoader.cancel();
         searchHandler.reset();
+        detailPaneHandler.clear();
         fileTreeLoader.clearState();
         model.setClientRootFolder(null);
         model.setStatusMessage(resources.getString("status.ready"));

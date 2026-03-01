@@ -77,6 +77,7 @@ dependencyResolutionManagement {
             version('commonsCodec', '1.21.0')
             version('comFasterxmlJackson', '2.21.0')
             version('ioGithubItitus', '4.0.0')
+            version('orgKordampIkonli', '12.4.0')
 
             // https://mvnrepository.com/artifact/commons-io/commons-io
             library('commons-io', 'commons-io', 'commons-io').versionRef('commonsIo')
@@ -86,6 +87,10 @@ dependencyResolutionManagement {
             library('jackson-dataformat-yaml', 'com.fasterxml.jackson.dataformat', 'jackson-dataformat-yaml').versionRef('comFasterxmlJackson')
             // https://mvnrepository.com/artifact/io.github.ititus/ddsiio
             library('ddsiio', 'io.github.ititus', 'ddsiio').versionRef('ioGithubItitus')
+            // https://mvnrepository.com/artifact/org.kordamp.ikonli/ikonli-javafx
+            library('ikonli-javafx', 'org.kordamp.ikonli', 'ikonli-javafx').versionRef('orgKordampIkonli')
+            // https://mvnrepository.com/artifact/org.kordamp.ikonli/ikonli-materialdesign2-pack
+            library('ikonli-materialdesign2-pack', 'org.kordamp.ikonli', 'ikonli-materialdesign2-pack').versionRef('orgKordampIkonli')
         }
     }
 }
