@@ -80,19 +80,39 @@
   * [x] Detail pane cleared when folder is closed or directory is selected
   * [x] Future action buttons (Deserialize, Export JSON, Export Binary) present but disabled for layout stability
 
-### Feature 5: ARC archive on-the-fly unpacking (future)
+* Feature 5: ARC on-the-fly unpacking (future)
+* Feature 6: View resource content — deserialize binary to JSON with season auto-detection
+
+### Feature 5: ARC on-the-fly unpacking (future)
 * [ ] Detect `.arc` files in the tree as packed archives
 * [ ] Offer the user an option to asynchronously unpack archive files on the fly
 * [ ] Show per-node loading indicators while unpacking is in progress
 * [ ] Expand the tree with extracted contents once unpacking completes
 * [ ] Distinguish between already-extracted directories and packed `.arc` files in the tree UI
 
-### Feature 6: Deserialize and view resource content (future)
-* [ ] Double-click a file or click "Deserialize" button to deserialize the binary resource
-* [ ] Show deserialized JSON in a read-only tree/text view below the meta panel
-* [ ] Show deserialization errors as toast notifications
-* [ ] Support all seasons (auto-detect via file header / known resource mappings)
-* [ ] Display resource-level metadata (season, entity type, field count)
+### Feature 6: View resource content
+* [x] "View Content" button (renamed from "Deserialize" for user-friendliness) in the action bar
+  * [x] Enabled only for files with a recognized resource extension
+  * [x] Triggers async deserialization on background thread via `ResourceViewTask`
+* [x] Double-click on a recognized file in the tree triggers "View Content"
+* [x] Season auto-detection via `dlinfo/versionlist` (supports S1/S2/S3)
+  * [x] `ClientResourceFileManager` cached per session, cleared on folder close
+  * [x] Graceful fallback to Season 3 when versionlist is missing or malformed
+* [x] Deserialized JSON displayed in a read-only, selectable, copiable `TextArea` (monospaced)
+* [x] Resource content panel with header bar showing resource type name and season
+* [x] "Copy JSON" icon button to copy full JSON to clipboard
+* [x] Loading indicator while deserialization is in progress
+* [x] Error message displayed in content panel when deserialization fails
+* [x] Toast notification on deserialization failure
+* [x] "No deserializer available" message for unrecognized file versions
+* [x] Previous deserialization task cancelled on file selection change
+* [x] Content panel cleared on selection change, hidden when no content is loaded
+* [x] All deserialization runs on background `Task` — GUI never blocks
+
+### Future TODO: JSON syntax highlighting
+* [ ] Replace `TextArea` with [Gluon Rich Text Area](https://github.com/gluonhq/rich-text-area) for syntax-highlighted JSON
+* [ ] Implement `JsonSyntaxDecorator` mapping JSON tokens (keys, strings, numbers, booleans, null, brackets) to styled text segments
+* [ ] Add `com.gluonhq:rich-text-area` dependency to version catalog and `desktop/build.gradle`
 
 ### Feature 7: Export and save (future)
 * [ ] Export deserialized data as JSON file

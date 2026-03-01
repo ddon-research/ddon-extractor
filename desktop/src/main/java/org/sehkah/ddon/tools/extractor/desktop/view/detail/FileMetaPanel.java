@@ -66,8 +66,10 @@ public final class FileMetaPanel {
 
     // Main content wrapper
     private final VBox contentBox;
-
+    // View Content button — enabled when file has a recognized extension
+    private final Button viewContentButton;
     private FileMetaInfo currentMeta;
+    private Runnable onViewContent;
 
     public FileMetaPanel(ResourceBundle resources) {
         // -- Build grid --
@@ -116,15 +118,20 @@ public final class FileMetaPanel {
         accordion = new Accordion(fileInfoPane);
         accordion.setExpandedPane(fileInfoPane);
 
-        // -- Future action bar (disabled buttons for layout stability) --
-        HBox futureActionBar = new HBox(8);
-        futureActionBar.setPadding(new Insets(8, 12, 8, 12));
-        futureActionBar.setAlignment(Pos.CENTER_LEFT);
-        futureActionBar.setStyle("-fx-border-color: #dddddd; -fx-border-width: 1 0 0 0;");
+        // -- Action bar --
+        HBox actionBar = new HBox(8);
+        actionBar.setPadding(new Insets(8, 12, 8, 12));
+        actionBar.setAlignment(Pos.CENTER_LEFT);
+        actionBar.setStyle("-fx-border-color: #dddddd; -fx-border-width: 1 0 0 0;");
 
-        Button deserializeBtn = new Button(resources.getString("detail.action.deserialize"));
-        deserializeBtn.setDisable(true);
-        deserializeBtn.setTooltip(new Tooltip(resources.getString("detail.action.deserialize.tooltip")));
+        viewContentButton = new Button(resources.getString("detail.action.viewContent"));
+        viewContentButton.setDisable(true);
+        viewContentButton.setTooltip(new Tooltip(resources.getString("detail.action.viewContent.tooltip")));
+        viewContentButton.setOnAction(_ -> {
+            if (onViewContent != null) {
+                onViewContent.run();
+            }
+        });
 
         Button exportJsonBtn = new Button(resources.getString("detail.action.exportJson"));
         exportJsonBtn.setDisable(true);
@@ -134,10 +141,10 @@ public final class FileMetaPanel {
         exportBinaryBtn.setDisable(true);
         exportBinaryBtn.setTooltip(new Tooltip(resources.getString("detail.action.exportBinary.tooltip")));
 
-        futureActionBar.getChildren().addAll(deserializeBtn, exportJsonBtn, exportBinaryBtn);
+        actionBar.getChildren().addAll(viewContentButton, exportJsonBtn, exportBinaryBtn);
 
         // -- Content box --
-        contentBox = new VBox(accordion, new Separator(), futureActionBar);
+        contentBox = new VBox(accordion, new Separator(), actionBar);
         VBox.setVgrow(accordion, Priority.NEVER);
 
         // -- Placeholder --
@@ -193,6 +200,13 @@ public final class FileMetaPanel {
     }
 
     /**
+     * Sets the callback invoked when the user clicks "View Content".
+     */
+    public void setOnViewContent(Runnable callback) {
+        this.onViewContent = callback;
+    }
+
+    /**
      * Shows quick metadata with "Computing…" placeholders for expensive fields.
      */
     public void showMeta(FileMetaInfo meta) {
@@ -210,6 +224,7 @@ public final class FileMetaPanel {
 
         copyJamCrcButton.setDisable(meta.jamCrc() == null);
         copySha256Button.setDisable(true);
+        viewContentButton.setDisable(meta.resourceClassName() == null);
 
         accordion.setExpandedPane(fileInfoPane);
         container.getChildren().setAll(contentBox);

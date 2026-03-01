@@ -7,6 +7,8 @@ module org.sehkah.ddon.tools.extractor.desktop {
     requires java.desktop;
     requires io.github.ititus.ddsiio;
 
+    requires org.sehkah.ddon.tools.extractor.lib.season1;
+    requires org.sehkah.ddon.tools.extractor.lib.season2;
     requires org.sehkah.ddon.tools.extractor.lib.season3;
     requires org.sehkah.ddon.tools.extractor.lib.common;
     requires org.sehkah.ddon.tools.extractor.lib.api;
